@@ -4,6 +4,8 @@ A reading tracker that shows your library the way you'd actually see it — as a
 shelf of book spines, not a grid of cover thumbnails. Open a book and it swings
 apart like a real one, with your review written on the right-hand page.
 
+**Live:** https://bookkeeper-topaz.vercel.app (you'll need to make an account to see a shelf)
+
 ```bash
 npm install       # also generates the Prisma client
 npm run db:setup  # creates the SQLite database
@@ -25,6 +27,8 @@ TypeScript. No `.env` needed — the database defaults to `prisma/dev.db`.
 - **Open a book to review it.** Clicking a spine opens the book — the cover
   swings on its hinge and the two-page spread holds the details and star rating
   on the left leaf and a ruled review page on the right.
+- **Accounts.** Each reader signs in and sees only their own shelf. Passwords are
+  hashed with scrypt, and only a hash of each session token is stored.
 - **Bookmarks.** Anything on the "currently reading" shelf gets a silk marker
   showing above its spine.
 
@@ -95,15 +99,17 @@ This isn't a full test suite — there's no runner and no component tests.
 
 ```
 prisma/
-  schema.prisma     Book model
+  schema.prisma     User, Session and Book models
   seed.ts           confirms the database is ready
 src/
   app/
     page.tsx        reads the shelf from SQLite
     actions.ts      server actions: add, review, remove
+    auth-actions.ts  register, sign in, sign out
     api/search/     Open Library search proxy
   components/       Library, Spine, BookView, AddBook, Recommend, StarRating
   lib/
+    auth.ts         password hashing and sessions
     spine.ts        spine geometry
     openlibrary.ts  search client + genre guessing
     goodreads.ts    RSS feed client + parsing
@@ -142,5 +148,5 @@ The schema still lives in `prisma/migrations`. Apply it to Turso with `turso db 
 2. **Edit binding and page count** from the book's own page, so spines can be
    corrected after adding.
 3. **Persist recommendations** — the recommend box is still local state.
-4. **Auth**, before this goes anywhere public. There is none: every Server
-   Action is reachable by anyone who can reach the site.
+4. **Finish sign-in.** There is no email verification, password reset or limit
+   on login attempts yet, so don't treat it as ready for a wide public launch.
