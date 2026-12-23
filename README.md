@@ -4,6 +4,8 @@ A reading tracker that shows your library the way you'd actually see it — as a
 shelf of book spines, not a grid of cover thumbnails. Open a book and it swings
 apart like a real one, with your review written on the right-hand page.
 
+**Live:** https://bookkeeper-topaz.vercel.app (you'll need to make an account to see a shelf)
+
 ```bash
 npm install       # also generates the Prisma client
 npm run db:setup  # creates the SQLite database
